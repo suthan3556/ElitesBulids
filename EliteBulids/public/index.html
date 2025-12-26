@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EliteBuilds – Premium PC Customizer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #0e0e12; color: #f5f5f5; }
+    header {
+      background: linear-gradient(135deg, #6e00ff, #a855f7);
+      padding: 30px;
+      text-align: center;
+    }
+    header h1 { font-size: 2.5rem; letter-spacing: 1px; }
+    header p { opacity: 0.9; margin-top: 8px; }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
+    }
+
+    .card {
+      background: #16161d;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    h2 { margin-bottom: 20px; font-size: 1.6rem; }
+
+    .option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #2a2a35;
+    }
+
+    select {
+      background: #0e0e12;
+      color: #fff;
+      border: 1px solid #2a2a35;
+      padding: 8px 12px;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .summary p {
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .total {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #a855f7;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #6e00ff, #a855f7);
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(168,85,247,0.5);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>EliteBuilds</h1>
+  <p>Design Your Premium Custom PC</p>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>Customize Components</h2>
+
+    <div class="option">
+      <label>Processor</label>
+      <select id="cpu">
+        <option value="25000">Intel i5 – ₹25,000</option>
+        <option value="40000">Intel i7 – ₹40,000</option>
+        <option value="55000">Intel i9 – ₹55,000</option>
+      </select>
+    </div>
+
+    <div class="option">
+      <label>Graphics Card</label>
+      <select id="gpu">
+        <option value="35000">RTX 3060 – ₹35,000</option>
+        <option value="55000">RTX 4070 – ₹55,000</option>
+        <option value="90000">RTX 4090 – ₹90,000</option>
+      </select>
+    </div>
+
+    <div class="option">
+      <label>RAM</label>
+      <select id="ram">
+        <option value="8000">16GB – ₹8,000</option>
+        <option value="15000">32GB – ₹15,000</option>
+        <option value="28000">64GB – ₹28,000</option>
+      </select>
+    </div>
+
+    <div class="option">
+      <label>Storage</label>
+      <select id="storage">
+        <option value="6000">512GB SSD – ₹6,000</option>
+        <option value="11000">1TB SSD – ₹11,000</option>
+        <option value="20000">2TB SSD – ₹20,000</option>
+      </select>
+    </div>
+
+    <div class="option">
+      <label>Cabinet</label>
+      <select id="pcCase">
+        <option value="7000">Mid Tower – ₹7,000</option>
+        <option value="12000">RGB Premium – ₹12,000</option>
+        <option value="20000">Glass Elite – ₹20,000</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card summary">
+    <h2>Build Summary</h2>
+    <p><span>CPU</span><span id="cpuPrice">₹25,000</span></p>
+    <p><span>GPU</span><span id="gpuPrice">₹35,000</span></p>
+    <p><span>RAM</span><span id="ramPrice">₹8,000</span></p>
+    <p><span>Storage</span><span id="storagePrice">₹6,000</span></p>
+    <p><span>Cabinet</span><span id="pcCasePrice">₹7,000</span></p>
+
+    <div class="total">Total: ₹<span id="total">81,000</span></div>
+    <button>Proceed to Checkout</button>
+  </div>
+</div>
+
+<footer>
+  © 2025 EliteBuilds | Premium Custom PCs
+</footer>
+
+<script>
+  const cpu = document.getElementById('cpu');
+  const gpu = document.getElementById('gpu');
+  const ram = document.getElementById('ram');
+  const storage = document.getElementById('storage');
+  const pcCase = document.getElementById('pcCase');
+
+  const selects = [cpu, gpu, ram, storage, pcCase];
+
+  function updateTotal() {
+    let total = 0;
+    selects.forEach(select => total += parseInt(select.value, 10));
+
+    document.getElementById('cpuPrice').innerText = `₹${cpu.value}`;
+    document.getElementById('gpuPrice').innerText = `₹${gpu.value}`;
+    document.getElementById('ramPrice').innerText = `₹${ram.value}`;
+    document.getElementById('storagePrice').innerText = `₹${storage.value}`;
+    document.getElementById('pcCasePrice').innerText = `₹${pcCase.value}`;
+    document.getElementById('total').innerText = total.toLocaleString();
+  }
+
+  selects.forEach(select => select.addEventListener('change', updateTotal));
+  updateTotal();
+</script>
+
+</body>
+</html>
